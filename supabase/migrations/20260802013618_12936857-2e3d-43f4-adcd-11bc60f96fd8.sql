@@ -1,0 +1,1 @@
+ALTER TABLE public.engine_control ADD COLUMN IF NOT EXISTS frozen_since timestamptz;

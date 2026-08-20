@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "providers": {
+    "binanceSpotUsdc": {
+      "label": "Binance Spot USDC",
+      "quoteAsset": "USDC",
+      "timeframes": {
+        "entry": "1m",
+        "confirmation": "5m",
+        "regime": "15m"
+      },
+      "execution": {
+        "dynamicExchangeInfo": true,
+        "applyFilters": [
+          "PRICE_FILTER",
+          "LOT_SIZE",
+          "MIN_NOTIONAL",
+          "NOTIONAL"
+        ],
+        "balanceSource": "spot_free",
+        "maxSpreadPctDefault": 0.2,
+        "minExpectedNetEdgePctDefault": 0.12,
+        "slippageBufferPct": 0.05,
+        "feesBufferPct": 0.1
+      },
+      "symbols": {
+        "BTCUSDC": {
+          "enabled": true,
+          "activeStrategies": [
+            "EMA_RSI",
+            "PULLBACK"
+          ],
+          "strategyConfigs": {
+            "EMA_RSI": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 48,
+              "rsiLongMax": 65,
+              "rsiShortMin": 35,
+              "rsiShortMax": 52,
+              "minRelativeVolume": 1.05,
+              "tpPct": 0.3,
+              "slPct": 0.25,
+              "cooldownWinSec": 180,
+              "cooldownLossSec": 600,
+              "maxSpreadPct": 0.15,
+              "minQuoteVolume1m": 250000,
+              "minDepthUsd": 50000,
+              "minExpectedNetEdgePct": 0.12
+            },
+            "PULLBACK": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 45,
+              "rsiLongMax": 62,
+              "minRelativeVolume": 1.0,
+              "tpPct": 0.25,
+              "slPct": 0.22,
+              "cooldownWinSec": 180,
+              "cooldownLossSec": 540,
+              "maxSpreadPct": 0.15,
+              "minQuoteVolume1m": 250000,
+              "minDepthUsd": 50000,
+              "minExpectedNetEdgePct": 0.1
+            }
+          }
+        },
+        "ETHUSDC": {
+          "enabled": true,
+          "activeStrategies": [
+            "EMA_VWAP_RSI",
+            "PULLBACK"
+          ],
+          "strategyConfigs": {
+            "EMA_VWAP_RSI": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 47,
+              "rsiLongMax": 66,
+              "minRelativeVolume": 1.1,
+              "tpPct": 0.4,
+              "slPct": 0.3,
+              "cooldownWinSec": 240,
+              "cooldownLossSec": 720,
+              "maxSpreadPct": 0.18,
+              "minQuoteVolume1m": 175000,
+              "minDepthUsd": 35000,
+              "minExpectedNetEdgePct": 0.14
+            },
+            "PULLBACK": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 44,
+              "rsiLongMax": 63,
+              "minRelativeVolume": 1.05,
+              "tpPct": 0.32,
+              "slPct": 0.28,
+              "cooldownWinSec": 240,
+              "cooldownLossSec": 720,
+              "maxSpreadPct": 0.18,
+              "minQuoteVolume1m": 175000,
+              "minDepthUsd": 35000,
+              "minExpectedNetEdgePct": 0.12
+            }
+          }
+        },
+        "SOLUSDC": {
+          "enabled": true,
+          "activeStrategies": [
+            "PULLBACK",
+            "BREAKOUT_VOLUME"
+          ],
+          "strategyConfigs": {
+            "PULLBACK": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 43,
+              "rsiLongMax": 68,
+              "minRelativeVolume": 1.2,
+              "tpPct": 0.6,
+              "slPct": 0.45,
+              "cooldownWinSec": 300,
+              "cooldownLossSec": 900,
+              "maxSpreadPct": 0.22,
+              "minQuoteVolume1m": 100000,
+              "minDepthUsd": 20000,
+              "minExpectedNetEdgePct": 0.18
+            },
+            "BREAKOUT_VOLUME": {
+              "enabled": true,
+              "emaFast": 8,
+              "emaSlow": 21,
+              "rsiLongMin": 45,
+              "rsiLongMax": 70,
+              "minRelativeVolume": 1.35,
+              "tpPct": 0.7,
+              "slPct": 0.5,
+              "cooldownWinSec": 360,
+              "cooldownLossSec": 1200,
+              "maxSpreadPct": 0.25,
+              "minQuoteVolume1m": 125000,
+              "minDepthUsd": 25000,
+              "minExpectedNetEdgePct": 0.22
+            }
+          }
+        },
+        "BNBUSDC": {
+          "enabled": true,
+          "activeStrategies": [
+            "EMA_RSI",
+            "EMA_VWAP_RSI"
+          ],
+          "strategyConfigs": {
+            "EMA_RSI": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 46,
+              "rsiLongMax": 65,
+              "minRelativeVolume": 1.1,
+              "tpPct": 0.35,
+              "slPct": 0.3,
+              "cooldownWinSec": 240,
+              "cooldownLossSec": 720,
+              "maxSpreadPct": 0.18,
+              "minQuoteVolume1m": 80000,
+              "minDepthUsd": 20000,
+              "minExpectedNetEdgePct": 0.14
+            },
+            "EMA_VWAP_RSI": {
+              "enabled": true,
+              "emaFast": 9,
+              "emaSlow": 21,
+              "rsiLongMin": 45,
+              "rsiLongMax": 64,
+              "minRelativeVolume": 1.1,
+              "tpPct": 0.35,
+              "slPct": 0.3,
+              "cooldownWinSec": 240,
+              "cooldownLossSec": 720,
+              "maxSpreadPct": 0.18,
+              "minQuoteVolume1m": 80000,
+              "minDepthUsd": 20000,
+              "minExpectedNetEdgePct": 0.14
+            }
+          }
+        },
+        "LTCUSDC": {
+          "enabled": true,
+          "activeStrategies": [
+            "EMA_VWAP_RSI",
+            "PULLBACK"
+          ],
+          "strategyConfigs": {
+            "EMA_VWAP_RSI": {
+              "enabled": true,
+              "emaFast": 12,
+              "emaSlow": 26,
+              "rsiLongMin": 45,
+              "rsiLongMax": 63,
+              "minRelativeVolume": 1.05,
+              "tpPct": 0.3,
+              "slPct": 0.28,
+              "cooldownWinSec": 240,
+              "cooldownLossSec": 720,
+              "maxSpreadPct": 0.2,
+              "minQuoteVolume1m": 50000,
+              "minDepthUsd": 15000,
+              "minExpectedNetEdgePct": 0.12
+            },
+            "PULLBACK": {
+              "enabled": true,
+              "emaFast": 12,
+              "emaSlow": 26,
+              "rsiLongMin": 44,
+              "rsiLongMax": 62,
+              "minRelativeVolume": 1.0,
+              "tpPct": 0.28,
+              "slPct": 0.25,
+              "cooldownWinSec": 240,
+              "cooldownLossSec": 720,
+              "maxSpreadPct": 0.2,
+              "minQuoteVolume1m": 50000,
+              "minDepthUsd": 15000,
+              "minExpectedNetEdgePct": 0.1
+            }
+          }
+        }
+      },
+      "strategyPages": {
+        "PULLBACK": {
+          "route": "/config/strategies/pullback",
+          "sections": [
+            "overview",
+            "globalDefaults",
+            "pairOverrides",
+            "riskControls",
+            "cooldowns",
+            "validation"
+          ]
+        },
+        "EMA_RSI": {
+          "route": "/config/strategies/ema-rsi",
+          "sections": [
+            "overview",
+            "globalDefaults",
+            "pairOverrides",
+            "riskControls",
+            "cooldowns",
+            "validation"
+          ]
+        },
+        "EMA_VWAP_RSI": {
+          "route": "/config/strategies/ema-vwap-rsi",
+          "sections": [
+            "overview",
+            "globalDefaults",
+            "pairOverrides",
+            "riskControls",
+            "cooldowns",
+            "validation"
+          ]
+        },
+        "BREAKOUT_VOLUME": {
+          "route": "/config/strategies/breakout-volume",
+          "sections": [
+            "overview",
+            "globalDefaults",
+            "pairOverrides",
+            "riskControls",
+            "cooldowns",
+            "validation"
+          ]
+        }
+      }
+    }
+  }
+}

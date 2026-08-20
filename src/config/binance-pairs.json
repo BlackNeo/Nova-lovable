@@ -1,0 +1,635 @@
+{
+  "provider": "binance_spot",
+  "app": "Nova Cockpit",
+  "locale": "fr-FR",
+  "quoteAssetPriority": [
+    "USDC"
+  ],
+  "dataProviders": {
+    "enabled": true,
+    "defaults": {
+      "primary": "bitpanda_fusion",
+      "fallback": "bitpanda_fusion"
+    },
+    "environments": {
+      "development": {
+        "primary": "bitpanda_fusion",
+        "fallback": "bitpanda_fusion"
+      },
+      "simulation": {
+        "primary": "bitpanda_fusion",
+        "fallback": "bitpanda_fusion"
+      },
+      "production_readonly": {
+        "primary": "bitpanda_fusion",
+        "fallback": "bitpanda_fusion"
+      },
+      "production_enabled": {
+        "primary": "bitpanda_fusion",
+        "fallback": "bitpanda_fusion"
+      }
+    }
+  },
+  "capitalSource": {
+    "balanceSource": "binance_spot_wallet",
+    "canonicalQuoteAsset": "USDC",
+    "forbidSyntheticUsd": true,
+    "requirePretradeResync": true,
+    "blockIfInternalProviderDriftPctAbove": 5
+  },
+  "binanceExecutionFilters": {
+    "useExchangeInfo": true,
+    "enforcePriceFilter": true,
+    "enforceLotSize": true,
+    "enforceMarketLotSize": true,
+    "enforceMinNotional": true,
+    "enforceNotional": true,
+    "enforcePercentPriceBySide": true,
+    "autoRoundPriceToTickSize": true,
+    "autoRoundQtyToStepSize": true,
+    "autoRejectIfSymbolNotTradable": true,
+    "supportQuoteOrderQtyForMarketBuy": true
+  },
+  "cockpit": {
+    "enabled": true,
+    "showDetectedSignals": true,
+    "showFilteredSignals": true,
+    "showRejectedOrders": true,
+    "showSubmittedOrders": true,
+    "showClosedTrades": true,
+    "showReasonBreakdown": true,
+    "showPairHealth": true,
+    "showStrategyHealth": true,
+    "showProviderSyncStatus": true,
+    "showRuntimeExposure": true,
+    "showSignalEntryExitTpSl": true,
+    "exportRejectedOrdersCsv": true,
+    "exportSignalsCsv": true,
+    "unifiedEventSource": true,
+    "statusModel": [
+      "detected",
+      "filtered",
+      "rejected",
+      "simulated",
+      "submitted",
+      "partially_filled",
+      "filled",
+      "closed",
+      "cancelled",
+      "ignored"
+    ]
+  },
+  "runtimeGuards": {
+    "blockIfWarmupActive": true,
+    "blockIfExchangeRulesMissing": true,
+    "blockIfSpotBalanceMissing": true,
+    "blockIfCanonicalQuoteUnknown": true,
+    "blockIfInternalExposureMismatch": true
+  },
+  "globalRisk": {
+    "maxOpenPositions": 8,
+    "maxPortfolioExposurePct": 85,
+    "defaultProfitabilityMinUsd": 0.06,
+    "blockOrderIfExpectedNetUsdBelow": 0.03
+  },
+  "riskLimits": {
+    "enabled": true,
+    "defaults": {
+      "maxExposureUsd": 400,
+      "maxOpenPositions": 8
+    },
+    "exchanges": {
+      "binance": {
+        "maxBudgetUsd": 500,
+        "maxDrawdownUsd": 25,
+        "maxDrawdownPct": 5,
+        "maxOpenPositions": 8
+      },
+      "bitpanda_fusion": {
+        "maxBudgetUsd": 300,
+        "maxDrawdownUsd": 15,
+        "maxOpenPositions": 5
+      }
+    },
+    "strategies": {
+      "breakout-atr": {
+        "maxExposureUsd": 120
+      }
+    },
+    "pairs": {
+      "BTC-USDC": {
+        "maxExposureUsd": 200,
+        "maxOpenPositions": 2
+      },
+      "ETH-USDC": {
+        "maxExposureUsd": 180,
+        "maxOpenPositions": 2,
+        "strategies": {
+          "pullback": {
+            "maxExposureUsd": 120
+          }
+        }
+      },
+      "SOL-USDC": {
+        "maxExposureUsd": 120,
+        "maxOpenPositions": 2
+      },
+      "BNB-USDC": {
+        "maxExposureUsd": 100,
+        "maxOpenPositions": 1
+      },
+      "LTC-USDC": {
+        "maxExposureUsd": 90,
+        "maxOpenPositions": 1
+      }
+    }
+  },
+  "binanceLiquidityFilters": {
+    "enabled": true,
+    "useOrderBookSpreadFilter": true,
+    "useRecentTradeVolumeFilter": true,
+    "useRelativeVolumeFilter": true,
+    "useDepthFilter": true,
+    "maxSpreadPct": 0.75,
+    "minQuoteVolume1mUsd": 2800,
+    "minQuoteVolume5mUsd": 12250,
+    "minRelativeVolume1mVs5m": 0.04,
+    "minBidAskDepthUsd": 1750,
+    "maxOrderSizeVs1mQuoteVolumePct": 5,
+    "maxOrderSizeVsTopBookDepthPct": 24
+  },
+  "liquidityDynamics": {
+    "enabled": true,
+    "mode": "hybrid",
+    "volumePercentile": 0.35,
+    "depthPercentile": 0.35,
+    "percentileLookback": 60,
+    "volatilitySensitivity": 0.6,
+    "referenceAtrPct": 0.35,
+    "minFactor": 0.5,
+    "maxFactor": 1.5,
+    "depthMinFactor": 0.6,
+    "depthMaxFactor": 1.4
+  },
+  "pairConfigs": {
+    "BTC-USDC": {
+      "enabled": true,
+      "strategies": [
+        "ema-rsi-5m",
+        "pullback"
+      ],
+      "timeframes": {
+        "entry": "1m",
+        "confirmation": "5m",
+        "context": "15m"
+      },
+      "limits": {
+        "maxExposurePct": 20,
+        "maxOpenPositions": 1,
+        "profitabilityMinUsd": 0.108
+      },
+      "signalFilters": {
+        "allowEarlyEntry": true,
+        "pullbackEnabled": true,
+        "pullbackDepthMaxPct": 0.81,
+        "retestWindowCandles": 12,
+        "minEmaSpreadPct": 0.032,
+        "rsiLongMin": 45,
+        "rsiLongMax": 65
+      },
+      "liquidity": {
+        "maxSpreadPct": 0.15,
+        "minQuoteVolume1mUsd": 250000,
+        "minQuoteVolume5mUsd": 1000000,
+        "minRelativeVolume1mVs5m": 0.052,
+        "minBidAskDepthUsd": 50000,
+        "maxOrderSizeVs1mQuoteVolumePct": 3.52,
+        "maxOrderSizeVsTopBookDepthPct": 20
+      },
+      "liquidityDynamics": {
+        "depthMinFactor": 0.85,
+        "minFactor": 0.8,
+        "referenceAtrPct": 0.22,
+        "volumePercentile": 0.45
+      }
+    },
+    "ETH-USDC": {
+      "enabled": true,
+      "strategies": [
+        "ema-vwap-rsi",
+        "pullback"
+      ],
+      "timeframes": {
+        "entry": "1m",
+        "confirmation": "5m",
+        "context": "15m"
+      },
+      "limits": {
+        "maxExposurePct": 20,
+        "maxOpenPositions": 1,
+        "profitabilityMinUsd": 0.096
+      },
+      "signalFilters": {
+        "allowEarlyEntry": true,
+        "pullbackEnabled": true,
+        "pullbackDepthMaxPct": 0.9,
+        "retestWindowCandles": 12,
+        "minEmaSpreadPct": 0.036,
+        "rsiLongMin": 44,
+        "rsiLongMax": 66
+      },
+      "liquidity": {
+        "maxSpreadPct": 0.18,
+        "minQuoteVolume1mUsd": 175000,
+        "minQuoteVolume5mUsd": 700000,
+        "minRelativeVolume1mVs5m": 0.052,
+        "minBidAskDepthUsd": 35000,
+        "maxOrderSizeVs1mQuoteVolumePct": 3.96,
+        "maxOrderSizeVsTopBookDepthPct": 24
+      },
+      "liquidityDynamics": {
+        "depthMinFactor": 0.8,
+        "minFactor": 0.75,
+        "referenceAtrPct": 0.28,
+        "volumePercentile": 0.4
+      }
+    },
+    "SOL-USDC": {
+      "enabled": true,
+      "strategies": [
+        "pullback",
+        "breakout-atr"
+      ],
+      "timeframes": {
+        "entry": "1m",
+        "confirmation": "5m",
+        "context": "15m"
+      },
+      "limits": {
+        "maxExposurePct": 15,
+        "maxOpenPositions": 1,
+        "profitabilityMinUsd": 0.068
+      },
+      "signalFilters": {
+        "allowEarlyEntry": true,
+        "pullbackEnabled": true,
+        "pullbackDepthMaxPct": 1.26,
+        "retestWindowCandles": 14,
+        "minEmaSpreadPct": 0.048,
+        "rsiLongMin": 43,
+        "rsiLongMax": 70
+      },
+      "liquidity": {
+        "maxSpreadPct": 0.25,
+        "minQuoteVolume1mUsd": 100000,
+        "minQuoteVolume5mUsd": 400000,
+        "minRelativeVolume1mVs5m": 0.0405,
+        "minBidAskDepthUsd": 20000,
+        "maxOrderSizeVs1mQuoteVolumePct": 4.4,
+        "maxOrderSizeVsTopBookDepthPct": 28
+      },
+      "liquidityDynamics": {
+        "depthMinFactor": 0.55,
+        "minFactor": 0.4,
+        "referenceAtrPct": 0.45,
+        "volumePercentile": 0.3
+      }
+    },
+    "BNB-USDC": {
+      "enabled": true,
+      "strategies": [
+        "ema-rsi-5m",
+        "ema-vwap-rsi"
+      ],
+      "timeframes": {
+        "entry": "1m",
+        "confirmation": "5m",
+        "context": "15m"
+      },
+      "limits": {
+        "maxExposurePct": 15,
+        "maxOpenPositions": 1,
+        "profitabilityMinUsd": 0.074
+      },
+      "signalFilters": {
+        "allowEarlyEntry": true,
+        "pullbackEnabled": true,
+        "pullbackDepthMaxPct": 0.99,
+        "retestWindowCandles": 12,
+        "minEmaSpreadPct": 0.04,
+        "rsiLongMin": 45,
+        "rsiLongMax": 65
+      },
+      "liquidity": {
+        "maxSpreadPct": 0.18,
+        "minQuoteVolume1mUsd": 80000,
+        "minQuoteVolume5mUsd": 320000,
+        "minRelativeVolume1mVs5m": 0.0385,
+        "minBidAskDepthUsd": 20000,
+        "maxOrderSizeVs1mQuoteVolumePct": 3.96,
+        "maxOrderSizeVsTopBookDepthPct": 24
+      },
+      "liquidityDynamics": {
+        "depthMinFactor": 0.65,
+        "minFactor": 0.55,
+        "referenceAtrPct": 0.3,
+        "volumePercentile": 0.35
+      }
+    },
+    "LTC-USDC": {
+      "enabled": true,
+      "strategies": [
+        "ema-vwap-rsi",
+        "pullback"
+      ],
+      "timeframes": {
+        "entry": "1m",
+        "confirmation": "5m",
+        "context": "15m"
+      },
+      "limits": {
+        "maxExposurePct": 12,
+        "maxOpenPositions": 1,
+        "profitabilityMinUsd": 0.066
+      },
+      "signalFilters": {
+        "allowEarlyEntry": true,
+        "pullbackEnabled": true,
+        "pullbackDepthMaxPct": 0.99,
+        "retestWindowCandles": 12,
+        "minEmaSpreadPct": 0.04,
+        "rsiLongMin": 44,
+        "rsiLongMax": 63
+      },
+      "liquidity": {
+        "maxSpreadPct": 0.2,
+        "minQuoteVolume1mUsd": 50000,
+        "minQuoteVolume5mUsd": 200000,
+        "minRelativeVolume1mVs5m": 0.036,
+        "minBidAskDepthUsd": 15000,
+        "maxOrderSizeVs1mQuoteVolumePct": 3.96,
+        "maxOrderSizeVsTopBookDepthPct": 24
+      },
+      "liquidityDynamics": {
+        "depthMinFactor": 0.6,
+        "minFactor": 0.5,
+        "referenceAtrPct": 0.38,
+        "volumePercentile": 0.33
+      }
+    }
+  },
+  "confidenceThresholds": {
+    "default": 72,
+    "defaults": {},
+    "pairs": {
+      "ETH-USDC": {
+        "pullback": 60
+      }
+    }
+  },
+  "volumeZones": {
+    "defaults": {
+      "softRatio": 0.8,
+      "hardRatio": 0.5,
+      "minSizeFactor": 0.5
+    },
+    "strategies": {},
+    "pairs": {}
+  },
+  "swiftProfiles": {
+    "corePairs": [
+      "BTC-USDC",
+      "ETH-USDC",
+      "BNB-USDC",
+      "SOL-USDC",
+      "LTC-USDC"
+    ],
+    "fallbackMinExpectedNetUsd": 0.1,
+    "costDefaults": {
+      "makerFeeRate": 0.001,
+      "takerFeeRate": 0.001,
+      "entryExecution": "taker",
+      "exitExecution": "taker",
+      "minSlippagePct": 0.01
+    },
+    "defaults": {
+      "pullback": {
+        "minExpectedNetUsd": 0.1,
+        "offerMinConfidence": 58,
+        "netTolerancePct": 25,
+        "volumeFloorRatio": 0.55,
+        "allowedMajorSoft": 1,
+        "maxOffersPerCycle": 3,
+        "relaxableCodes": [
+          "rsi_block",
+          "volume_block",
+          "profitability",
+          "profitability_block",
+          "binance_quote_volume_1m_below_min",
+          "binance_quote_volume_5m_below_min",
+          "binance_relative_volume_below_min"
+        ],
+        "baseSlippagePct": 0.02,
+        "depthImpactFactor": 0.35,
+        "maxSlippagePct": 0.25
+      },
+      "breakout-atr": {
+        "minExpectedNetUsd": 0.12,
+        "offerMinConfidence": 62,
+        "netTolerancePct": 18,
+        "volumeFloorRatio": 0.75,
+        "allowedMajorSoft": 1,
+        "maxOffersPerCycle": 2,
+        "relaxableCodes": [
+          "rsi_block",
+          "profitability",
+          "profitability_block"
+        ],
+        "baseSlippagePct": 0.03,
+        "depthImpactFactor": 0.5,
+        "maxSlippagePct": 0.35
+      },
+      "ema-rsi-5m": {
+        "minExpectedNetUsd": 0.1,
+        "offerMinConfidence": 60,
+        "netTolerancePct": 20,
+        "volumeFloorRatio": 0.6,
+        "allowedMajorSoft": 1,
+        "maxOffersPerCycle": 2,
+        "relaxableCodes": [
+          "rsi_block",
+          "volume_block",
+          "binance_relative_volume_below_min"
+        ],
+        "baseSlippagePct": 0.02,
+        "depthImpactFactor": 0.4,
+        "maxSlippagePct": 0.25
+      },
+      "ema-vwap-rsi": {
+        "minExpectedNetUsd": 0.1,
+        "offerMinConfidence": 60,
+        "netTolerancePct": 20,
+        "volumeFloorRatio": 0.6,
+        "allowedMajorSoft": 1,
+        "maxOffersPerCycle": 2,
+        "relaxableCodes": [
+          "rsi_block",
+          "volume_block",
+          "binance_relative_volume_below_min"
+        ],
+        "baseSlippagePct": 0.02,
+        "depthImpactFactor": 0.4,
+        "maxSlippagePct": 0.25
+      }
+    },
+    "pairs": {
+      "BTC-USDC": {
+        "pullback": {
+          "minExpectedNetUsd": 0.05,
+          "offerMinConfidence": 64,
+          "netTolerancePct": 12,
+          "volumeFloorRatio": 0.8,
+          "baseSlippagePct": 0.012,
+          "depthImpactFactor": 0.25,
+          "maxSlippagePct": 0.15
+        },
+        "ema-rsi-5m": {
+          "minExpectedNetUsd": 0.12,
+          "offerMinConfidence": 66,
+          "netTolerancePct": 10,
+          "volumeFloorRatio": 0.85,
+          "baseSlippagePct": 0.012,
+          "depthImpactFactor": 0.25,
+          "maxSlippagePct": 0.15
+        },
+        "breakout-atr": {
+          "minExpectedNetUsd": 0.07,
+          "offerMinConfidence": 64,
+          "netTolerancePct": 12,
+          "volumeFloorRatio": 0.8,
+          "baseSlippagePct": 0.012,
+          "depthImpactFactor": 0.25,
+          "maxSlippagePct": 0.15
+        }
+      },
+      "ETH-USDC": {
+        "pullback": {
+          "minExpectedNetUsd": 0.11,
+          "offerMinConfidence": 62,
+          "netTolerancePct": 14,
+          "volumeFloorRatio": 0.75,
+          "baseSlippagePct": 0.015,
+          "depthImpactFactor": 0.28,
+          "maxSlippagePct": 0.18
+        },
+        "ema-vwap-rsi": {
+          "minExpectedNetUsd": 0.11,
+          "offerMinConfidence": 64,
+          "netTolerancePct": 12,
+          "volumeFloorRatio": 0.8,
+          "baseSlippagePct": 0.015,
+          "depthImpactFactor": 0.28,
+          "maxSlippagePct": 0.18
+        },
+        "breakout-atr": {
+          "minExpectedNetUsd": 0.07,
+          "offerMinConfidence": 62,
+          "netTolerancePct": 14,
+          "volumeFloorRatio": 0.75,
+          "baseSlippagePct": 0.015,
+          "depthImpactFactor": 0.28,
+          "maxSlippagePct": 0.18
+        }
+      },
+      "BNB-USDC": {
+        "ema-rsi-5m": {
+          "minExpectedNetUsd": 0.1,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 18,
+          "volumeFloorRatio": 0.65,
+          "baseSlippagePct": 0.025,
+          "depthImpactFactor": 0.4,
+          "maxSlippagePct": 0.28
+        },
+        "ema-vwap-rsi": {
+          "minExpectedNetUsd": 0.1,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 18,
+          "volumeFloorRatio": 0.65,
+          "baseSlippagePct": 0.025,
+          "depthImpactFactor": 0.4,
+          "maxSlippagePct": 0.28
+        },
+        "pullback": {
+          "minExpectedNetUsd": 0.06,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 18,
+          "volumeFloorRatio": 0.65,
+          "baseSlippagePct": 0.025,
+          "depthImpactFactor": 0.4,
+          "maxSlippagePct": 0.28
+        },
+        "breakout-atr": {
+          "minExpectedNetUsd": 0.08,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 18,
+          "volumeFloorRatio": 0.65,
+          "baseSlippagePct": 0.025,
+          "depthImpactFactor": 0.4,
+          "maxSlippagePct": 0.28
+        }
+      },
+      "SOL-USDC": {
+        "pullback": {
+          "minExpectedNetUsd": 0.06,
+          "offerMinConfidence": 56,
+          "netTolerancePct": 28,
+          "volumeFloorRatio": 0.5,
+          "allowedMajorSoft": 2,
+          "maxOffersPerCycle": 3,
+          "baseSlippagePct": 0.03,
+          "depthImpactFactor": 0.45,
+          "maxSlippagePct": 0.3
+        },
+        "breakout-atr": {
+          "minExpectedNetUsd": 0.08,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 20,
+          "volumeFloorRatio": 0.7,
+          "baseSlippagePct": 0.035,
+          "depthImpactFactor": 0.55,
+          "maxSlippagePct": 0.38
+        }
+      },
+      "LTC-USDC": {
+        "pullback": {
+          "minExpectedNetUsd": 0.06,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 20,
+          "volumeFloorRatio": 0.65,
+          "baseSlippagePct": 0.035,
+          "depthImpactFactor": 0.5,
+          "maxSlippagePct": 0.35
+        },
+        "ema-vwap-rsi": {
+          "minExpectedNetUsd": 0.11,
+          "offerMinConfidence": 62,
+          "netTolerancePct": 18,
+          "volumeFloorRatio": 0.7,
+          "baseSlippagePct": 0.035,
+          "depthImpactFactor": 0.5,
+          "maxSlippagePct": 0.35
+        },
+        "breakout-atr": {
+          "minExpectedNetUsd": 0.08,
+          "offerMinConfidence": 60,
+          "netTolerancePct": 20,
+          "volumeFloorRatio": 0.65,
+          "baseSlippagePct": 0.035,
+          "depthImpactFactor": 0.5,
+          "maxSlippagePct": 0.35
+        }
+      }
+    }
+  }
+}

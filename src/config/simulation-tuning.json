@@ -1,0 +1,154 @@
+{
+  "version": "simulation-v2",
+  "generatedFrom": {
+    "ordersFile": "cockpit-ordres.csv",
+    "rejectionsFile": "cockpit-ordres-rejets-2.csv",
+    "analysisWindowUtc": {
+      "start": "2026-08-01T23:25:34.89+00:00",
+      "end": "2026-08-02T08:37:27.568+00:00"
+    }
+  },
+  "global": {
+    "simulationOnly": true,
+    "minExpectedNetPnlUsd": 0.12,
+    "minTakeProfitPctNetFloor": 0.6,
+    "blockIfTakeProfitPctBelowNetFloor": true,
+    "maxPairsActive": 3,
+    "allowedPairs": [
+      "BTC-USDC",
+      "ETH-USDC",
+      "BNB-USDC",
+      "LTC-USDC",
+      "SOL-USDC"
+    ],
+    "watchlistPairs": [
+      "DOGE-USDC",
+      "XRP-USDC",
+      "SUI-USDC"
+    ],
+    "liquidityFilters": {
+      "binanceQuoteVolume1mMin": {
+        "BTC-USDC": 12000,
+        "ETH-USDC": 8000,
+        "BNB-USDC": 3000,
+        "LTC-USDC": 2500,
+        "SOL-USDC": 4000,
+        "default": 3000
+      },
+      "binanceQuoteVolume5mMin": {
+        "default": 12000
+      },
+      "relativeVolumeMin": 1.05,
+      "depthUsdMin": 1500
+    },
+    "risk": {
+      "notionalUsdBase": 12.0,
+      "notionalUsdWhenConfidenceAbove70": 18.0,
+      "notionalUsdCapWhenBalanceUnder120": 10.0,
+      "feeBufferPct": 0.35,
+      "slippageBufferPct": 0.1
+    },
+    "logging": {
+      "forceExplicitRejectionReason": true,
+      "mapUnknownToDiagnosticPayload": true,
+      "storeSignalSnapshot": true
+    }
+  },
+  "strategies": {
+    "pullback": {
+      "enabled": true,
+      "regimes": [
+        "BULL_RUN",
+        "NEUTRAL"
+      ],
+      "entry": {
+        "requireRetest": true,
+        "retestTolerancePct": 0.3,
+        "maxExtensionPct": 1.2,
+        "weakReboundBlockThreshold": 0.15,
+        "allowMicroRetestIfVolumeImpulse": true
+      },
+      "takeProfit": {
+        "minPct": 0.8,
+        "targetPctDefault": 1.1,
+        "targetPctBullRun": 1.2,
+        "targetPctNeutral": 0.9
+      },
+      "stopLoss": {
+        "defaultPct": 0.55,
+        "maxPct": 0.75,
+        "moveToBreakEvenAfterPct": 0.45
+      },
+      "filters": {
+        "minConfidence": 62,
+        "minExpectedNetPnlUsd": 0.12,
+        "rejectIfTpBelowFeeBuffer": true,
+        "rejectOnLowVolume": true
+      }
+    },
+    "ema-rsi-5m": {
+      "enabled": true,
+      "takeProfit": {
+        "minPct": 0.7,
+        "targetPctDefault": 0.9
+      },
+      "stopLoss": {
+        "defaultPct": 0.5
+      },
+      "filters": {
+        "minConfidence": 60
+      }
+    },
+    "breakout-atr": {
+      "enabled": true,
+      "filters": {
+        "rsiUpperBullRun": 72,
+        "rsiUpperNeutral": 66,
+        "rsiAdaptive": true
+      },
+      "takeProfit": {
+        "targetPctDefault": 1.0
+      },
+      "stopLoss": {
+        "defaultPct": 0.6
+      }
+    },
+    "swift": {
+      "enabled": true,
+      "allowedPairs": [
+        "BTC-USDC",
+        "ETH-USDC",
+        "BNB-USDC"
+      ],
+      "takeProfit": {
+        "targetPctDefault": 0.9
+      },
+      "stopLoss": {
+        "defaultPct": 0.5
+      }
+    },
+    "swift-custom": {
+      "enabled": true,
+      "allowedPairs": [
+        "BTC-USDC",
+        "ETH-USDC",
+        "BNB-USDC",
+        "DOGE-USDC"
+      ],
+      "takeProfit": {
+        "targetPctDefault": 1.2
+      },
+      "stopLoss": {
+        "defaultPct": 0.58
+      },
+      "filters": {
+        "profitabilityBufferUsd": 0.1
+      }
+    }
+  },
+  "notes": [
+    "TP floors raised because several closed trades labeled take_profit still produced negative realized PnL.",
+    "Low-liquidity pairs moved to watchlist because repeated volume and Binance quote-volume blocks dominated the rejection logs.",
+    "Unknown rejection reasons must be eliminated before the next simulation phase to make tuning reliable."
+  ]
+}

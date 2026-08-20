@@ -1,0 +1,1 @@
+ALTER TABLE public.engine_control ADD COLUMN IF NOT EXISTS last_capacity integer, ADD COLUMN IF NOT EXISTS last_cycle_at timestamptz;
